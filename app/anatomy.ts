@@ -119,6 +119,7 @@ export const NAMES_ZH:Record<string,string> = {
  'suspensory ligament':'悬韧带','check ligament':'节制韧带','collateral ligament':'副韧带','cruciate ligament':'交叉韧带',
  'patellar ligament':'髌韧带','inguinal ligament':'腹股沟韧带','falciform ligament':'镰状韧带','synovial membrane':'滑膜',
  'fascia':'筋膜','aponeurosis':'腱膜','origin':'起点','insertion':'止点','membrane':'膜','capsule':'囊','septum':'隔',
+ 'forearm':'前臂','arm':'臂','leg':'小腿','thigh':'大腿','neck':'颈','chest':'胸','abdomen':'腹','back':'背','face':'面','orbit':'眶','jaw':'颌','foot':'足','hand':'手','shoulder':'肩','hip':'髋','knee':'膝','elbow':'肘','wrist':'腕','ankle':'踝',
 };
 const ORD:Record<string,string>={'first':'第一','second':'第二','third':'第三','fourth':'第四'};
 const QUAL:Record<string,string>={'superior':'上','inferior':'下','upper':'上','lower':'下','middle':'中','anterior':'前','posterior':'后','medial':'内侧','lateral':'外侧','internal':'内','external':'外','deep':'深','superficial':'浅','common':'总','proper':'固有','ascending':'升','descending':'降'};
