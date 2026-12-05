@@ -1,20 +1,22 @@
+export type Lang = 'zh' | 'en';
 export type SystemId = 'skeletal'|'muscular'|'arterial'|'venous'|'nervous'|'digestive'|'respiratory'|'urinary'|'reproductive'|'lymphatic'|'endocrine'|'integumentary'|'connective'|'sensory'|'cardiac';
-export const SYSTEMS: {id:SystemId;name:string;color:string;description:string}[] = [
- {id:'skeletal',name:'骨骼',color:'#e2d9ba',description:'骨骼构成身体的支撑框架，保护器官，并为肌肉提供附着点。骨组织内部还能储存矿物质并产生血细胞。'},
- {id:'muscular',name:'肌肉',color:'#a85b50',description:'骨骼肌通过牵拉其附着点产生运动。它们与肌腱一起移动关节、稳定姿势并产生热量。'},
- {id:'cardiac',name:'心脏',color:'#b96760',description:'心脏是一个拥有四个腔室的肌性血泵，其瓣膜引导血液向前流经肺循环和体循环。'},
- {id:'sensory',name:'感觉器官',color:'#b0c8ce',description:'这些结构参与特殊感觉，包括视觉、听觉和平衡。其特化组织检测刺激，并与神经系统协同传递信息。'},
- {id:'arterial',name:'动脉',color:'#c05245',description:'心脏驱动血液在循环中流动。动脉将血液从心脏送往全身组织，或在肺循环中送往肺。'},
- {id:'venous',name:'静脉',color:'#527c9f',description:'静脉将血液送回心脏。浅、深静脉网从组织收集血液；肺静脉将含氧血从肺送回心脏。'},
- {id:'nervous',name:'神经系统',color:'#d8b565',description:'脑、脊髓和周围神经传导并处理信号，支持感觉、运动、协调以及机体功能的自动调节。'},
- {id:'respiratory',name:'呼吸系统',color:'#b98991',description:'气道将空气导入肺，氧气和二氧化碳在空气与血液之间进行交换。呼吸依赖于呼吸肌产生的压力变化。'},
- {id:'digestive',name:'消化系统',color:'#b8916b',description:'消化道分解食物、吸收营养和水分，并将废物向后推送。附属器官提供胆汁和消化酶。'},
- {id:'urinary',name:'泌尿系统',color:'#b47961',description:'肾脏过滤血液，调节水、电解质和酸碱平衡。尿液经输尿管到达膀胱，再经尿道排出。'},
- {id:'lymphatic',name:'淋巴系统',color:'#879f7c',description:'淋巴管将多余的组织液送回循环。淋巴结和其他淋巴器官支持免疫监视与免疫应答。'},
- {id:'endocrine',name:'内分泌系统',color:'#c5a09a',description:'内分泌器官向血液中释放激素，以协调代谢、生长、应激反应和生殖等过程。'},
- {id:'reproductive',name:'生殖系统',color:'#bda098',description:'此处呈现的男性生殖结构参与精子的产生、成熟、运输以及性激素的生成。'},
- {id:'integumentary',name:'体表',color:'#ba9b7d',description:'体表提供外部的解剖参照。体被系统形成保护屏障，并参与感觉和体温调节。'},
- {id:'connective',name:'结缔组织',color:'#aec3bb',description:'软骨、韧带和其他结缔组织起支持、连接和分隔结构的作用，包括稳定关节和分散机械负荷。'},
+export interface SystemInfo {id:SystemId;name:string;nameEn:string;color:string;description:string;descriptionEn:string}
+export const SYSTEMS:SystemInfo[] = [
+ {id:'skeletal',name:'骨骼',nameEn:'Skeleton',color:'#e2d9ba',description:'骨骼构成身体的支撑框架，保护器官，并为肌肉提供附着点。骨组织内部还能储存矿物质并产生血细胞。',descriptionEn:'Bones form the supporting framework of the body, protect organs, and provide attachment points for muscles. Their internal tissue also stores minerals and produces blood cells.'},
+ {id:'muscular',name:'肌肉',nameEn:'Muscles',color:'#a85b50',description:'骨骼肌通过牵拉其附着点产生运动。它们与肌腱一起移动关节、稳定姿势并产生热量。',descriptionEn:'Skeletal muscles generate movement by pulling on their attachments. Together with tendons, they move joints, stabilize posture, and produce heat.'},
+ {id:'cardiac',name:'心脏',nameEn:'Heart',color:'#b96760',description:'心脏是一个拥有四个腔室的肌性血泵，其瓣膜引导血液向前流经肺循环和体循环。',descriptionEn:'The heart is a muscular pump with four chambers. Its valves direct blood forward through the pulmonary and systemic circuits.'},
+ {id:'sensory',name:'感觉器官',nameEn:'Sensory organs',color:'#b0c8ce',description:'这些结构参与特殊感觉，包括视觉、听觉和平衡。其特化组织检测刺激，并与神经系统协同传递信息。',descriptionEn:'These structures contribute to special senses, including sight, hearing, and balance. Their specialized tissues detect stimuli and work with the nervous system to convey information.'},
+ {id:'arterial',name:'动脉',nameEn:'Arteries',color:'#c05245',description:'心脏驱动血液在循环中流动。动脉将血液从心脏送往全身组织，或在肺循环中送往肺。',descriptionEn:'The heart drives blood through the circulation. Arteries carry blood away from the heart to supply tissues or, in the pulmonary circuit, to the lungs.'},
+ {id:'venous',name:'静脉',nameEn:'Veins',color:'#527c9f',description:'静脉将血液送回心脏。浅、深静脉网从组织收集血液；肺静脉将含氧血从肺送回心脏。',descriptionEn:'Veins return blood toward the heart. Superficial and deep networks collect blood from the tissues; the pulmonary veins bring oxygenated blood back from the lungs.'},
+ {id:'nervous',name:'神经系统',nameEn:'Nervous system',color:'#d8b565',description:'脑、脊髓和周围神经传导并处理信号，支持感觉、运动、协调以及机体功能的自动调节。',descriptionEn:'The brain, spinal cord, and peripheral nerves carry and process signals. They support sensation, movement, coordination, and automatic regulation of body functions.'},
+ {id:'respiratory',name:'呼吸系统',nameEn:'Respiratory',color:'#b98991',description:'气道将空气导入肺，氧气和二氧化碳在空气与血液之间进行交换。呼吸依赖于呼吸肌产生的压力变化。',descriptionEn:'The airways conduct air to the lungs, where oxygen and carbon dioxide move between air and blood. Breathing depends on pressure changes produced by respiratory muscles.'},
+ {id:'digestive',name:'消化系统',nameEn:'Digestive',color:'#b8916b',description:'消化道分解食物、吸收营养和水分，并将废物向后推送。附属器官提供胆汁和消化酶。',descriptionEn:'The digestive tract breaks down food, absorbs nutrients and water, and moves waste onward. Accessory organs contribute bile and digestive enzymes.'},
+ {id:'urinary',name:'泌尿系统',nameEn:'Urinary',color:'#b47961',description:'肾脏过滤血液，调节水、电解质和酸碱平衡。尿液经输尿管到达膀胱，再经尿道排出。',descriptionEn:'The kidneys filter blood and regulate fluid, electrolyte, and acid-base balance. Urine travels through the ureters to the bladder and exits through the urethra.'},
+ {id:'lymphatic',name:'淋巴系统',nameEn:'Lymphatic',color:'#879f7c',description:'淋巴管将多余的组织液送回循环。淋巴结和其他淋巴器官支持免疫监视与免疫应答。',descriptionEn:'Lymphatic vessels return excess tissue fluid to the circulation. Lymph nodes and other lymphoid organs support immune surveillance and responses.'},
+ {id:'endocrine',name:'内分泌系统',nameEn:'Endocrine',color:'#c5a09a',description:'内分泌器官向血液中释放激素，以协调代谢、生长、应激反应和生殖等过程。',descriptionEn:'Endocrine organs release hormones into the blood to coordinate processes such as metabolism, growth, stress responses, and reproduction.'},
+ {id:'reproductive',name:'生殖系统',nameEn:'Reproductive',color:'#bda098',description:'此处呈现的男性生殖结构参与精子的产生、成熟、运输以及性激素的生成。',descriptionEn:'The male reproductive structures represented here contribute to sperm production, maturation, transport, and the production of sex hormones.'},
+ {id:'integumentary',name:'体表',nameEn:'Body surface',color:'#ba9b7d',description:'体表提供外部的解剖参照。体被系统形成保护屏障，并参与感觉和体温调节。',descriptionEn:'The body surface provides an outer anatomical reference. The integumentary system forms a protective barrier and contributes to sensation and temperature regulation.'},
+ {id:'connective',name:'结缔组织',nameEn:'Connective tissue',color:'#aec3bb',description:'软骨、韧带和其他结缔组织起支持、连接和分隔结构的作用，包括稳定关节和分散机械负荷。',descriptionEn:'Cartilage, ligaments, and other connective tissues support, connect, and separate structures. Their roles include stabilizing joints and distributing mechanical loads.'},
 ];
 export interface Part {id:string;name:string;conceptId:string;system:SystemId;chunk:number;positions:number;normals:number;indices:number;vertexCount:number;indexCount:number;bounds:[number[],number[]]}
 export interface Concept {id:string;name:string;elements:string[]}
@@ -22,19 +24,18 @@ export interface Atlas {version:string;sex?:'male';source?:string;scope?:string;
 export type View = 'three-quarter'|'front'|'back'|'side';
 export interface SceneState {inspectorOpen?:boolean;explode:number;visible:SystemId[];selected:string[];isolate:boolean;view:View;rotate:boolean;reset:number}
 export const DEFAULT_VISIBLE:SystemId[] = ['cardiac','sensory','skeletal','muscular','arterial','venous','nervous','respiratory','digestive','urinary','lymphatic','endocrine','reproductive','connective'];
-export const EXPLANATIONS:Record<string,string> = {
- 'heart':'胸腔内的肌性血泵。其右侧将血液送往肺，左侧将血液送往体循环。',
- 'liver':'位于膈下右侧的大型器官。它处理吸收的营养、产生胆汁，并合成血液中的多种蛋白质。',
- 'brain':'神经系统的中枢器官。其相互连接的区域支持感知、运动、记忆、语言和机体功能调节。',
- 'stomach':'位于食管与小肠之间的肌性囊腔。它在食物进入十二指肠前储存并混合食物与胃酸、酶。',
- 'spleen':'左上腹的淋巴器官。它过滤血液、清除衰老血细胞并参与免疫应答。',
- 'pancreas':'兼具消化与内分泌功能的腹部器官。它向小肠提供酶，并释放胰岛素、胰高血糖素等激素。',
- 'urinary bladder':'盆腔内的肌性储尿囊，储存经输尿管来自肾脏的尿液。',
- 'trachea':'连接喉与支气管的主气道。其软骨支撑在呼吸时保持气道开放。',
- 'diaphragm':'分隔胸腔与腹腔的宽阔肌肉。收缩时增大胸腔容积，帮助空气吸入肺。',
+export const EXPLANATIONS:Record<string,{zh:string;en:string}> = {
+ 'heart':{zh:'胸腔内的肌性血泵。其右侧将血液送往肺，左侧将血液送往体循环。',en:'A muscular pump in the chest. Its right side sends blood to the lungs; its left side sends blood through the systemic circulation.'},
+ 'liver':{zh:'位于膈下右侧的大型器官。它处理吸收的营养、产生胆汁，并合成血液中的多种蛋白质。',en:'A large organ beneath the right side of the diaphragm. It processes absorbed nutrients, produces bile, and synthesizes many proteins carried in the blood.'},
+ 'brain':{zh:'神经系统的中枢器官。其相互连接的区域支持感知、运动、记忆、语言和机体功能调节。',en:'The central organ of the nervous system. Its interconnected regions support perception, movement, memory, language, and the regulation of bodily functions.'},
+ 'stomach':{zh:'位于食管与小肠之间的肌性囊腔。它在食物进入十二指肠前储存并混合食物与胃酸、酶。',en:'A muscular chamber between the esophagus and small intestine. It stores and mixes food with acid and enzymes before releasing it into the duodenum.'},
+ 'spleen':{zh:'左上腹的淋巴器官。它过滤血液、清除衰老血细胞并参与免疫应答。',en:'A lymphoid organ in the upper left abdomen. It filters blood, removes aging blood cells, and participates in immune responses.'},
+ 'pancreas':{zh:'兼具消化与内分泌功能的腹部器官。它向小肠提供酶，并释放胰岛素、胰高血糖素等激素。',en:'An abdominal organ with digestive and endocrine roles. It supplies enzymes to the small intestine and releases hormones including insulin and glucagon.'},
+ 'urinary bladder':{zh:'盆腔内的肌性储尿囊，储存经输尿管来自肾脏的尿液。',en:'A muscular reservoir in the pelvis that stores urine arriving from the kidneys through the ureters.'},
+ 'trachea':{zh:'连接喉与支气管的主气道。其软骨支撑在呼吸时保持气道开放。',en:'The main airway connecting the larynx to the bronchi. Its cartilage supports keep the airway open during breathing.'},
+ 'diaphragm':{zh:'分隔胸腔与腹腔的宽阔肌肉。收缩时增大胸腔容积，帮助空气吸入肺。',en:'A broad muscle separating the chest and abdomen. When it contracts, it increases chest volume and helps draw air into the lungs.'},
 };
-export function explanation(name:string,system:SystemId){return EXPLANATIONS[name.toLowerCase()] ?? SYSTEMS.find(s=>s.id===system)?.description ?? '';}
-
+export function explanation(name:string,system:SystemId,lang:Lang){const e=EXPLANATIONS[name.toLowerCase()];if(e)return lang==='zh'?e.zh:e.en;const s=SYSTEMS.find(x=>x.id===system);return s?(lang==='zh'?s.description:s.descriptionEn):'';}
 export const NAMES_ZH:Record<string,string> = {
  'heart':'心脏','left atrium':'左心房','right atrium':'右心房','left ventricle':'左心室','right ventricle':'右心室',
  'aorta':'主动脉','artery':'动脉','vein':'静脉','coronary artery':'冠状动脉','pulmonary artery':'肺动脉','pulmonary vein':'肺静脉',
@@ -100,5 +101,4 @@ export const NAMES_ZH:Record<string,string> = {
  'iliacus':'髂肌','obturator':'闭孔肌','piriformis':'梨状肌','tensor fasciae latae':'阔筋膜张肌',
  'vastus lateralis':'股外侧肌','vastus medialis':'股内侧肌','vastus intermedius':'股中间肌',
 };
-
 export function nameZh(name:string):string{const n=(name||'').trim();if(!n)return '';const k=n.toLowerCase();if(NAMES_ZH[k])return NAMES_ZH[k];const m=k.match(/^(left|right)\s+(.+)$/);if(m&&NAMES_ZH[m[2]])return (m[1]==='left'?'左':'右')+NAMES_ZH[m[2]];const ord:Record<string,string>={'first':'第一','second':'第二','third':'第三','fourth':'第四'};const m2=k.match(/^(first|second|third|fourth)\s+(.+)$/);if(m2&&ord[m2[1]]&&NAMES_ZH[m2[2]])return ord[m2[1]]+NAMES_ZH[m2[2]];return '';}
