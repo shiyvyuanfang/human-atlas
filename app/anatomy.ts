@@ -119,12 +119,15 @@ export const NAMES_ZH:Record<string,string> = {
 };
 const ORD:Record<string,string>={'first':'第一','second':'第二','third':'第三','fourth':'第四'};
 const QUAL:Record<string,string>={'superior':'上','inferior':'下','upper':'上','lower':'下','middle':'中','anterior':'前','posterior':'后','medial':'内侧','lateral':'外侧','internal':'内','external':'外','deep':'深','superficial':'浅','common':'总','proper':'固有','ascending':'升','descending':'降'};
+const ADJ:Record<string,string>={'thyrocervical':'甲状颈','costocervical':'肋颈','coronary':'冠状','segmental':'段','lobar':'叶','basal':'基底','cerebral':'大脑','plantar':'足底','hepatic':'肝','splenic':'脾','gastric':'胃','mesenteric':'肠系膜','renal':'肾','pulmonary':'肺','carotid':'颈','subclavian':'锁骨下','axillary':'腋','brachial':'肱','popliteal':'腘','tibial':'胫','peroneal':'腓','radial':'桡','ulnar':'尺','femoral':'股','ethmoidal':'筛','frontal':'额','lacrimal':'泪腺','nasociliary':'鼻睫','ciliary':'睫状','ophthalmic':'眼','optic':'视','oculomotor':'动眼','trochlear':'滑车','infratrochlear':'滑车下','supratrochlear':'滑车上','supra-orbital':'眶上','trigeminal':'三叉','facial':'面','glossopharyngeal':'舌咽','hypoglossal':'舌下','accessory':'副','abducens':'展','olfactory':'嗅','phrenic':'膈','intercostal':'肋间','musculocutaneous':'肌皮','obturator':'闭孔','sural':'腓肠','fibular':'腓','descending':'降','ascending':'升','diagonal':'对角','circumflex':'旋','marginal':'缘','conus':'动脉圆锥','long':'长','short':'短','communicating':'交通','palmar':'掌','dorsal':'背','volar':'掌','plantar':'足底'};
+const SUF:Record<string,string>={'artery':'动脉','nerve':'神经','vein':'静脉','trunk':'干','ganglion':'神经节','plexus':'丛','vessel':'血管'};
 export function nameZh(name:string):string{
  const n=(name||'').trim();if(!n)return '';
  const k=n.toLowerCase();if(NAMES_ZH[k])return NAMES_ZH[k];
  const lr=k.match(/^(left|right)\s+(.+)$/);if(lr){const b=nameZh(lr[2]);if(b)return (lr[1]==='left'?'左':'右')+b;}
  const od=k.match(/^(first|second|third|fourth)\s+(.+)$/);if(od&&ORD[od[1]]){const b=nameZh(od[2]);if(b)return ORD[od[1]]+b;}
  const q=k.match(/^(superior|inferior|upper|lower|middle|anterior|posterior|medial|lateral|internal|external|deep|superficial|common|proper|ascending|descending)\s+(.+)$/);if(q&&QUAL[q[1]]){const b=nameZh(q[2]);if(b)return QUAL[q[1]]+b;}
+ const suf=k.match(/^(.+)\s+(artery|nerve|vein|trunk|ganglion|plexus|vessel)$/);if(suf&&ADJ[suf[1]])return ADJ[suf[1]]+SUF[suf[2]];
  const br=k.match(/^branch\s+of\s+(.+)$/);if(br){const b=nameZh(br[1]);if(b)return b+'支';}
  const tr=k.match(/^trunk\s+of\s+(.+)$/);if(tr){const b=nameZh(tr[1]);if(b)return b+'干';}
  const rt=k.match(/^root\s+of\s+(.+)$/);if(rt){const b=nameZh(rt[1]);if(b)return b+'根';}
