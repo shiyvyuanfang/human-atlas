@@ -100,5 +100,35 @@ export const NAMES_ZH:Record<string,string> = {
  'pectoralis minor':'胸小肌','serratus anterior':'前锯肌','rhomboid':'菱形肌','quadratus lumborum':'腰方肌','psoas major':'腰大肌',
  'iliacus':'髂肌','obturator':'闭孔肌','piriformis':'梨状肌','tensor fasciae latae':'阔筋膜张肌',
  'vastus lateralis':'股外侧肌','vastus medialis':'股内侧肌','vastus intermedius':'股中间肌',
+ 'ethmoidal nerve':'筛神经','frontal nerve':'额神经','lacrimal nerve':'泪腺神经','nasociliary nerve':'鼻睫神经',
+ 'ciliary ganglion':'睫状神经节','ciliary nerve':'睫状神经','ophthalmic nerve':'眼神经','optic nerve':'视神经',
+ 'oculomotor nerve':'动眼神经','trochlear nerve':'滑车神经','infratrochlear nerve':'滑车下神经','supratrochlear nerve':'滑车上神经',
+ 'supra-orbital nerve':'眶上神经','trigeminal nerve':'三叉神经','facial nerve':'面神经','vestibulocochlear nerve':'前庭蜗神经',
+ 'glossopharyngeal nerve':'舌咽神经','hypoglossal nerve':'舌下神经','accessory nerve':'副神经','abducens nerve':'展神经','olfactory nerve':'嗅神经',
+ 'phrenic nerve':'膈神经','intercostal nerve':'肋间神经','axillary nerve':'腋神经','musculocutaneous nerve':'肌皮神经',
+ 'obturator nerve':'闭孔神经','tibial nerve':'胫神经','common fibular nerve':'腓总神经','sural nerve':'腓肠神经',
+ 'long ciliary nerve':'睫状长神经','short ciliary nerve':'睫状短神经','communicating branch':'交通支','nerve':'神经','ganglion':'神经节','plexus':'丛',
+ 'coronary artery':'冠状动脉','segmental artery':'段动脉','lobar artery':'叶动脉','basal segmental artery':'基底段动脉',
+ 'hepatic artery':'肝动脉','middle cerebral artery':'大脑中动脉','cerebral artery':'大脑动脉','plantar artery':'足底动脉',
+ 'subclavian artery':'锁骨下动脉','axillary artery':'腋动脉','brachial artery':'肱动脉','popliteal artery':'腘动脉',
+ 'tibial artery':'胫动脉','peroneal artery':'腓动脉','splenic artery':'脾动脉','gastric artery':'胃动脉',
+ 'mesenteric artery':'肠系膜动脉','renal artery':'肾动脉','thyrocervical artery':'甲状颈干','costocervical artery':'肋颈干',
+ 'segmental hepatic artery':'肝段动脉','descending branch':'降支','ascending branch':'升支','diagonal branch':'对角支',
+ 'anterior descending branch':'前降支','circumflex branch':'旋支','marginal branch':'缘支','conus branch':'动脉圆锥支',
+ 'artery':'动脉','vein':'静脉','vessel':'血管','branch':'支','trunk':'干','root':'根','segment':'段','lobe':'叶',
 };
-export function nameZh(name:string):string{const n=(name||'').trim();if(!n)return '';const k=n.toLowerCase();if(NAMES_ZH[k])return NAMES_ZH[k];const m=k.match(/^(left|right)\s+(.+)$/);if(m&&NAMES_ZH[m[2]])return (m[1]==='left'?'左':'右')+NAMES_ZH[m[2]];const ord:Record<string,string>={'first':'第一','second':'第二','third':'第三','fourth':'第四'};const m2=k.match(/^(first|second|third|fourth)\s+(.+)$/);if(m2&&ord[m2[1]]&&NAMES_ZH[m2[2]])return ord[m2[1]]+NAMES_ZH[m2[2]];return '';}
+const ORD:Record<string,string>={'first':'第一','second':'第二','third':'第三','fourth':'第四'};
+const QUAL:Record<string,string>={'superior':'上','inferior':'下','upper':'上','lower':'下','middle':'中','anterior':'前','posterior':'后','medial':'内侧','lateral':'外侧','internal':'内','external':'外','deep':'深','superficial':'浅','common':'总','proper':'固有','ascending':'升','descending':'降'};
+export function nameZh(name:string):string{
+ const n=(name||'').trim();if(!n)return '';
+ const k=n.toLowerCase();if(NAMES_ZH[k])return NAMES_ZH[k];
+ const lr=k.match(/^(left|right)\s+(.+)$/);if(lr){const b=nameZh(lr[2]);if(b)return (lr[1]==='left'?'左':'右')+b;}
+ const od=k.match(/^(first|second|third|fourth)\s+(.+)$/);if(od&&ORD[od[1]]){const b=nameZh(od[2]);if(b)return ORD[od[1]]+b;}
+ const q=k.match(/^(superior|inferior|upper|lower|middle|anterior|posterior|medial|lateral|internal|external|deep|superficial|common|proper|ascending|descending)\s+(.+)$/);if(q&&QUAL[q[1]]){const b=nameZh(q[2]);if(b)return QUAL[q[1]]+b;}
+ const br=k.match(/^branch\s+of\s+(.+)$/);if(br){const b=nameZh(br[1]);if(b)return b+'支';}
+ const tr=k.match(/^trunk\s+of\s+(.+)$/);if(tr){const b=nameZh(tr[1]);if(b)return b+'干';}
+ const rt=k.match(/^root\s+of\s+(.+)$/);if(rt){const b=nameZh(rt[1]);if(b)return b+'根';}
+ const oflr=k.match(/^(.+)\s+of\s+(left|right)\s+(.+)$/);if(oflr){const b=nameZh(oflr[3]);const r=nameZh(oflr[1]);if(b&&r)return (oflr[2]==='left'?'左':'右')+b+r;}
+ const xof=k.match(/^(.+)\s+of\s+(.+)$/);if(xof){const b=nameZh(xof[2]);const r=nameZh(xof[1]);if(b&&r)return b+r;}
+ return '';
+}
